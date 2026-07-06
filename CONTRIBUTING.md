@@ -95,16 +95,16 @@ Use the [Conventional Commits](https://www.conventionalcommits.org/) format:
 [optional body]
 ```
 
-| Type | When to use |
-|---|---|
-| `feat` | New feature or section |
-| `fix` | Bug fix |
-| `style` | CSS / visual changes (no logic change) |
-| `docs` | Documentation only |
-| `chore` | Tooling, CI, configuration |
+| Type       | When to use                              |
+| ---------- | ---------------------------------------- |
+| `feat`     | New feature or section                   |
+| `fix`      | Bug fix                                  |
+| `style`    | CSS / visual changes (no logic change)   |
+| `docs`     | Documentation only                       |
+| `chore`    | Tooling, CI, configuration               |
 | `refactor` | Code restructuring (no behaviour change) |
-| `a11y` | Accessibility improvements |
-| `perf` | Performance improvements |
+| `a11y`     | Accessibility improvements               |
+| `perf`     | Performance improvements                 |
 
 **Examples:**
 

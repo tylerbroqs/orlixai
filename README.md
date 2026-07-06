@@ -18,13 +18,13 @@ Most AI tools optimize for the next reply. Orlix optimizes for the **outcome** �
 observe → decide → act → verify → learn
 ```
 
-| Without Orlix | With Orlix |
-|---|---|
-| Context lives in the vendor's UI | Memory is portable, versioned, yours |
-| Rules reset every session | Policies persist — set once, enforced everywhere |
+| Without Orlix                            | With Orlix                                        |
+| ---------------------------------------- | ------------------------------------------------- |
+| Context lives in the vendor's UI         | Memory is portable, versioned, yours              |
+| Rules reset every session                | Policies persist — set once, enforced everywhere  |
 | Output is a draft you still have to send | Actions execute and are verified against the goal |
-| No record of why a suggestion was made | Every decision ships with a reviewable receipt |
-| Your context can't be exported | Swap models anytime — your system stays intact |
+| No record of why a suggestion was made   | Every decision ships with a reviewable receipt    |
+| Your context can't be exported           | Swap models anytime — your system stays intact    |
 
 ---
 
@@ -44,13 +44,13 @@ observe → decide → act → verify → learn
 
 ## Autonomy Levels
 
-| Level | Name | Description |
-|---|---|---|
-| L1 | Informational | Read-only. Answers questions, takes no action. |
-| L2 | Reactive | Responds within a single session, no memory. |
-| L3 | Mixed-initiative | Can suggest or warn, human drives every step. |
-| L4 | Agentic | Executes multi-step tasks; ends when the task ends. |
-| **L5** | **Symbiotic** | Persistent memory, evolving policies, full audit trail. **Orlix runs here.** |
+| Level  | Name             | Description                                                                  |
+| ------ | ---------------- | ---------------------------------------------------------------------------- |
+| L1     | Informational    | Read-only. Answers questions, takes no action.                               |
+| L2     | Reactive         | Responds within a single session, no memory.                                 |
+| L3     | Mixed-initiative | Can suggest or warn, human drives every step.                                |
+| L4     | Agentic          | Executes multi-step tasks; ends when the task ends.                          |
+| **L5** | **Symbiotic**    | Persistent memory, evolving policies, full audit trail. **Orlix runs here.** |
 
 ---
 
@@ -58,13 +58,13 @@ observe → decide → act → verify → learn
 
 You decide how much Orlix is allowed to do:
 
-| Tier | Behaviour |
-|---|---|
-| `observe` | Log activity only — Orlix watches, nothing else |
-| `suggest` | Recommendations only — you decide everything |
-| `confirm` | Orlix asks before acting on anything |
+| Tier         | Behaviour                                             |
+| ------------ | ----------------------------------------------------- |
+| `observe`    | Log activity only — Orlix watches, nothing else       |
+| `suggest`    | Recommendations only — you decide everything          |
+| `confirm`    | Orlix asks before acting on anything                  |
 | `supervised` | Orlix acts, notifies you, can roll back ← **default** |
-| `autonomous` | Orlix acts independently within policy bounds |
+| `autonomous` | Orlix acts independently within policy bounds         |
 
 ---
 
@@ -80,9 +80,11 @@ Memory in Orlix is yours by design — **persistent, versioned, and exportable**
 ```json
 {
   "schema": "orlix/v1",
-  "goals":    [{ "name": "Ship MVP", "deadline": "2026-07-15", "progress": 0.6 }],
+  "goals": [{ "name": "Ship MVP", "deadline": "2026-07-15", "progress": 0.6 }],
   "policies": [{ "rule": "notify_if_blocker_gt_48h", "version": 14, "status": "active" }],
-  "facts":    [{ "content": "Alex owns the design review", "source": "email · 2026-06-02", "confidence": 0.95 }]
+  "facts": [
+    { "content": "Alex owns the design review", "source": "email · 2026-06-02", "confidence": 0.95 }
+  ]
 }
 ```
 
@@ -90,20 +92,20 @@ Memory in Orlix is yours by design — **persistent, versioned, and exportable**
 
 ## Integrations
 
-| Category | Integration | Status |
-|---|---|---|
-| Calendar | Google Calendar | live |
-| Calendar | Apple Calendar | live |
+| Category | Integration      | Status      |
+| -------- | ---------------- | ----------- |
+| Calendar | Google Calendar  | live        |
+| Calendar | Apple Calendar   | live        |
 | Calendar | Outlook Calendar | coming soon |
-| Email | Gmail | live |
-| Email | Outlook Mail | coming soon |
-| Tasks | Notion | live |
-| Tasks | Linear | live |
-| Tasks | Todoist | coming soon |
-| Comms | Slack | live |
-| Code | GitHub | live |
-| Files | Google Drive | live |
-| Files | Dropbox | coming soon |
+| Email    | Gmail            | live        |
+| Email    | Outlook Mail     | coming soon |
+| Tasks    | Notion           | live        |
+| Tasks    | Linear           | live        |
+| Tasks    | Todoist          | coming soon |
+| Comms    | Slack            | live        |
+| Code     | GitHub           | live        |
+| Files    | Google Drive     | live        |
+| Files    | Dropbox          | coming soon |
 
 Build your own via the open integration API — see [docs](https://orlixai.xyz/#product).
 
@@ -111,11 +113,11 @@ Build your own via the open integration API — see [docs](https://orlixai.xyz/#
 
 ## Pricing
 
-| Plan | Price | Authority Tier | Memory | Policies |
-|---|---|---|---|---|
-| Free | $0/mo | observe + suggest | 30 days | 5 rules |
-| Operator | $29/mo | up to supervised | Unlimited · versioned | Unlimited |
-| Autonomous | $79/mo | Full L5 | Unlimited · versioned | Unlimited |
+| Plan       | Price  | Authority Tier    | Memory                | Policies  |
+| ---------- | ------ | ----------------- | --------------------- | --------- |
+| Free       | $0/mo  | observe + suggest | 30 days               | 5 rules   |
+| Operator   | $29/mo | up to supervised  | Unlimited · versioned | Unlimited |
+| Autonomous | $79/mo | Full L5           | Unlimited · versioned | Unlimited |
 
 Early access pricing is **locked for life**. Cancel anytime. No lock-in — export your data whenever you want.
 

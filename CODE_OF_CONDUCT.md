@@ -7,12 +7,14 @@ We as members, contributors, and leaders pledge to make participation in our com
 ## Our Standards
 
 **Positive behaviour:**
+
 - Using welcoming and inclusive language
 - Being respectful of differing viewpoints and experiences
 - Gracefully accepting constructive criticism
 - Focusing on what is best for the community
 
 **Unacceptable behaviour:**
+
 - Trolling, insulting or derogatory comments, and personal or political attacks
 - Public or private harassment
 - Publishing others' private information without permission

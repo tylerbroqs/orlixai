@@ -9,7 +9,7 @@ services:
       - orlix_data:/home/orlix/.orlix
     environment:
       - NODE_ENV=production
-    command: ["run", "--interval", "60"]
+    command: ['run', '--interval', '60']
 
 volumes:
   orlix_data:

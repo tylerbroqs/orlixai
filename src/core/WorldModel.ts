@@ -1,16 +1,16 @@
-import { EventEmitter }   from 'events';
+import { EventEmitter } from 'events';
 import type { Goal, Fact, Policy, Signal, WorldSnapshot } from '../types/index.js';
 import type { Memory } from './Memory.js';
 
 export class WorldModel extends EventEmitter {
-  goals:    Goal[]   = [];
-  facts:    Fact[]   = [];
-  signals:  Signal[] = [];
+  goals: Goal[] = [];
+  facts: Fact[] = [];
+  signals: Signal[] = [];
   policies: Policy[] = [];
 
   loadFromMemory(memory: Memory): this {
-    this.goals    = memory.getGoals();
-    this.facts    = memory.getFacts();
+    this.goals = memory.getGoals();
+    this.facts = memory.getFacts();
     this.policies = memory.getPolicies('active');
     return this;
   }
@@ -55,10 +55,10 @@ export class WorldModel extends EventEmitter {
   snapshot(): WorldSnapshot {
     return {
       timestamp: new Date().toISOString(),
-      goals:     this.goals,
-      facts:     this.facts,
-      signals:   this.signals.slice(0, 50),
-      policies:  this.policies,
+      goals: this.goals,
+      facts: this.facts,
+      signals: this.signals.slice(0, 50),
+      policies: this.policies,
     };
   }
 }
