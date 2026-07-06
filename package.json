@@ -1,85 +1,34 @@
 {
-  "name": "orlixai",
-  "version": "0.5.0-beta",
-  "description": "Governance layer for personal AI — persistent memory, policy engine, full audit trail.",
-  "type": "module",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
-  "bin": {
-    "orlix": "./dist/bin/orlix.js"
-  },
+  "name": "orlix",
+  "version": "0.5.0",
+  "description": "Orlix — personal AI operating system",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -p tsconfig.json && vite build",
-    "build:cli": "tsc -p tsconfig.node.json",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "lint": "eslint src/ bin/ tests/",
-    "lint:fix": "eslint src/ bin/ tests/ --fix",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "prepare": "husky",
-    "start": "python orlix.py",
-    "start:ts": "tsx bin/orlix.ts",
-    "py:install": "pip install -r requirements.txt",
-    "example": "tsx examples/basic-workflow.ts",
-    "clean": "rimraf dist"
-  },
-  "keywords": [
-    "ai",
-    "governance",
-    "agent",
-    "memory",
-    "policy",
-    "automation",
-    "personal-ai",
-    "llm",
-    "audit",
-    "workflow"
-  ],
-  "author": "Orlix Contributors",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/tylerbroqs/orlixai.git"
-  },
-  "homepage": "https://orlixai.xyz",
-  "bugs": {
-    "url": "https://github.com/tylerbroqs/orlixai/issues"
+    "local": "node server.js",
+    "build:wallet": "vite build",
+    "dev:wallet": "vite build --watch",
+    "typecheck": "tsc --noEmit"
   },
   "engines": {
-    "node": ">=18.0.0"
-  },
-  "lint-staged": {
-    "*.{ts,tsx}": [
-      "eslint --fix",
-      "prettier --write"
-    ],
-    "*.{js,json,md,yml,yaml}": [
-      "prettier --write"
-    ]
+    "node": "24.x"
   },
   "dependencies": {
-    "chalk": "^5.3.0"
+    "@privy-io/react-auth": "^3.32.2",
+    "@zoralabs/coins-sdk": "^0.7.1",
+    "ethers": "^6.13.0"
   },
   "devDependencies": {
-    "@commitlint/cli": "^19.3.0",
-    "@commitlint/config-conventional": "^19.2.2",
-    "@types/node": "^20.14.0",
-    "@typescript-eslint/eslint-plugin": "^8.0.0",
-    "@typescript-eslint/parser": "^8.0.0",
-    "@vitest/coverage-v8": "^1.6.0",
-    "eslint": "^9.5.0",
-    "husky": "^9.0.11",
-    "prettier": "^3.3.2",
-    "rimraf": "^5.0.7",
-    "tsx": "^4.15.0",
-    "lint-staged": "^15.2.7",
-    "typescript-eslint": "^8.0.0",
-    "typescript": "^5.5.0",
-    "vite": "^5.3.1",
-    "vitest": "^1.6.0"
+    "@rainbow-me/rainbowkit": "^2.2.4",
+    "@tanstack/react-query": "^5.68.0",
+    "@types/node": "^26.0.0",
+    "@types/react": "^18.3.23",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "viem": "^2.53.1",
+    "vite": "^6.0.11",
+    "vite-plugin-css-injected-by-js": "^3.5.2",
+    "wagmi": "^2.14.11"
   }
 }

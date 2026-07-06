@@ -1,215 +1,136 @@
-# ORLIX — Claude Code Guide
+# Orlix — CLAUDE.md
 
-## What This Project Is
+## Project Overview
+Orlix is an AI-powered multi-chain analytics and token deployment platform built on Base and Robinhood Chain. Live at orlix.xyz.
 
-ORLIX is a personal AI operating system CLI. Users bring their own LLM API key (BYOK) and get a terminal interface with persistent memory (goals, facts, policies), multi-provider chat with streaming, and a governance layer.
+## Repository Structure
+```
+/
+├── api/                    # Vercel serverless functions
+│   ├── b20-skill.js        # B20 token deployment API
+│   ├── b20-tokens.js       # Recently deployed B20 tokens
+│   ├── b20.js              # B20 standard info
+│   ├── b20-ai.js           # AI-assisted B20 config
+│   ├── analyze.js          # Token analysis (DexScreener + Basescan)
+│   ├── chat.js             # AI chat (Claude)
+│   ├── search.js           # Token search
+│   ├── token-search.js     # Enhanced token lookup
+│   ├── bankr-tokens.js     # Bankr ecosystem tokens
+│   ├── gallery.js          # NFT/media gallery
+│   ├── music.js / song.js  # AI music generation
+│   ├── ping.js             # Health check
+│   ├── auth.js             # Authentication
+│   ├── telegram.js         # Telegram integration
+│   ├── x402.js             # x402 payment protocol
+│   ├── x402-analyze.js     # Premium token analysis
+│   ├── x402-chat.js        # Premium AI chat
+│   ├── x402-market.js      # Premium market data
+│   ├── x402-wallet.js      # Premium wallet analytics
+│   ├── x402-b20.js         # Premium B20 deployment
+│   └── x402-song.js        # Premium music generation
+│
+├── *.html                  # Frontend pages (vanilla HTML/CSS/JS)
+│   ├── index.html          # Cinematic homepage (Awwwards-style scroll film)
+│   ├── dashboard.html      # Dashboard — Base ecosystem overview (old index, served at /dashboard)
+│   ├── neural-map.html     # Base City 3D visualization (Three.js)
+│   ├── b20-studio.html     # B20 token deployment UI
+│   ├── app.html            # Token analytics app
+│   ├── api-docs.html       # API documentation
+│   ├── docs.html           # Platform docs
+│   ├── changelog.html      # Version history
+│   ├── token.html          # Token detail page
+│   └── agentic-flow.html   # Agentic flow visualization
+│
+├── .github/
+│   └── workflows/
+│       └── sync-opensource.yml   # Auto-sync to tylerbroqs/orlixai
+│
+├── vercel.json             # Vercel routing + function config
+└── package.json
+```
 
-The **primary CLI is `orlix.py`** (Python). The TypeScript files in `src/` and `bin/orlix.ts` are a secondary implementation — kept but not the focus.
+## Key Technical Details
 
----
+### B20 Token Standard
+- Precompile address: `0x4200000000000000000000000000000000000B20`
+- Networks: Base Mainnet (8453, pending), Sepolia (84532), Vibenet (84538453)
+- Chain ID hex: mainnet `0x2105`, sepolia `0x14a34`, vibenet `0x509F455`
+- RPC: mainnet `https://mainnet.base.org`, sepolia `https://sepolia.base.org`, vibenet `https://rpc.vibes.base.org`
 
-## Primary File
+### Base City (`/neural-map.html`)
+- Three.js r128 (non-module, CDN)
+- 15×15 grid, BLOCK=18, STREET=12, CELL=30
+- MeshPhongMaterial + emissiveMap for window glow
+- UnrealBloomPass disabled on mobile
+- Scene layout: peninsula city — ocean wraps the front (+Z) and left (-X) sides, snowy mountains on +X/-Z, river + bridges on the +X flank
+- Two ocean planes (front sea + left bay) share one wave function sampled in WORLD space so the seam at z=170 / x=-170 stays invisible
+- Full moon at (600, 180, -520), `fog:false` on its material (beyond the FogExp2 falloff it vanishes otherwise); sized for the default camera pose
+- UFO saucer patrols above downtown; tractor beam + underglow are night-only (toggled alongside searchlights in `toggleDayNight`)
+- Intro camera: start (30,190,330) → end (15,125,275) — aerial framing that shows the whole peninsula
 
-**`orlix.py`** — single-file Python CLI. All features live here. Edit this file for any CLI work.
+### Robinhood Chain Integration (added July 2026)
+- Chain ID: 4663 (hex `0x1237`)
+- RPC: `https://rpc.mainnet.chain.robinhood.com/`
+- Explorer: `https://robinhoodchain.blockscout.com`
+- Network type: Arbitrum L2, ETH native currency
+- DexScreener chain ID: `'robinhood'` (used in API filters)
+- Supported in: `analyze.js`, `chat.js`, `token-search.js`, `x402.js`, `x402-market.js`, `app.html`, `index.html`
+- NOT supported in B20 files (B20 is Base-only)
+- Multi-chain filter pattern: `p.chainId === 'base' || p.chainId === 'robinhood'`
+- `analyze.js` uses a CHAINS config object with `chain` query param (defaults to `'base'`)
+- `app.html` has a chain selector dropdown that passes chain param to the analyze API
 
-- No external runtime dependencies beyond `rich` and `pyfiglet`
-- Uses only stdlib for HTTP (`urllib.request`) — no `requests`, no `httpx`
-- Runs on Python 3.10+
-- Works on Windows, Mac, Linux
+### Cinematic Homepage (`/index.html`, added July 2026)
+- Awwwards-style scroll film: preloader → hero → manifesto → horizontal "reel" → 3D depth descent → finale → film credits
+- Stack: GSAP 3.12 + ScrollTrigger + Lenis (self-hosted in `assets/cinematic/vendor/`), Motion (vanilla Framer Motion sibling, dynamic import with hand-rolled spring fallback), raw WebGL fragment shader backdrop (`gl.js` — eclipse rim-light: black field, ember arc glows hugging corners + hairline diagonals, mouse light, scroll-driven grade ember→violet; NOT smoke/clouds, per owner request)
+- Modules in `assets/cinematic/js/`: app.js (orchestrator), scenes.js (all ScrollTrigger scenes), gl.js, cursor.js, preloader.js, menu.js, tilt.js, magnetic.js, utils.js
+- Terminal-agent theme: ALL type is JetBrains Mono (400/500/600, self-hosted latin subset in `assets/cinematic/fonts/`) — no display face. Boot-sequence preloader, shell-prompt hero with typewriter, terminal-window card chrome, scramble/decode text effects (utils.js), CRT scanlines
+- Gotchas: ScrollTriggers below the reel pin must be created AFTER the pin (chapter indicator/progress are created last in scenes.js); don't combine CSS `translateY(%)` initial states with GSAP `yPercent` (px component gets baked in — set initial state via gsap.set instead)
+- Old dashboard preserved: `dashboard.html`, routed at `/dashboard` via vercel.json
+- Degrades gracefully: prefers-reduced-motion → static layout; missing vendor JS → plain readable page; noscript CSS unwinds pinned scenes
 
----
+### B20 Studio (`/b20-studio.html`)
+- Chain ID comparison must be case-insensitive (MetaMask returns lowercase hex)
+- EIP-1559 gas: always pass `maxFeePerGas` + `maxPriorityFeePerGas` from API
+- Devnet gas floor: 1 gwei minimum when baseFee = 0
 
-## Run & Test
+### Open Source Sync
+- Workflow: `.github/workflows/sync-opensource.yml`
+- Source: `aureliusai-code/orlix` main branch
+- Target: `tylerbroqs/orlixai` main branch
+- Requires secret: `TYLERBROQS_PAT` in aureliusai-code/orlix settings
 
+## Environment Variables
+
+```env
+# AI
+ANTHROPIC_API_KEY=
+BANKR_LLM_KEY=
+
+# Blockchain
+BASESCAN_API_KEY=
+
+# State
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+```
+
+## Deployment
+- Platform: Vercel (auto-deploy from main branch of aureliusai-code/orlix)
+- Domain: orlix.xyz
+- Function timeout: most endpoints 10s, b20-skill/telegram 30-60s
+
+## Common Commands
 ```bash
-# Install deps
-pip install rich pyfiglet
+# Push changes
+git add -A && git commit -m "..." && git push origin main
 
-# Run
-python orlix.py
-
-# Quick smoke test (non-interactive)
-echo "exit" | python orlix.py
+# Check deployment
+# Vercel auto-deploys on push to main
 ```
 
----
-
-## Architecture of orlix.py
-
-### Constants & palette
-
-```
-O1 #ffcc44  O2 #ff9900  O3 #cc5500  OD #884400
-G  #22cc66  R  #ff4455  W  #e8e8e8  M  #777777  B #444444
-```
-
-### Key functions (in order)
-
-| Function                 | What it does                                                             |
-| ------------------------ | ------------------------------------------------------------------------ |
-| `_art_banner()`          | Renders ORLIX ASCII art via pyfiglet `ansi_shadow` font, orange gradient |
-| `startup()`              | Full dashboard: art + status + commands + sources + footer               |
-| `_dashboard()`           | Two-column Rich table: status left, commands right                       |
-| `_sources_panel()`       | Built-in vs optional data sources panel                                  |
-| `load_config()`          | Reads `~/.orlix/config.json`                                             |
-| `load_memory()`          | Reads `~/.orlix/memory.json`, defaults goals/facts/policies to `[]`      |
-| `save_config()`          | Writes config                                                            |
-| `_save_memory()`         | Writes memory                                                            |
-| `run_setup()`            | Interactive BYOK wizard — selects provider, stores API key               |
-| `cmd_memory()`           | Displays goals (progress bars), facts, policies                          |
-| `cmd_add_goal()`         | Parses `--deadline YYYY-MM-DD`, appends to memory                        |
-| `cmd_add_fact()`         | Stores free-text fact                                                    |
-| `cmd_add_policy()`       | Stores policy rule with versioning                                       |
-| `cmd_progress()`         | Updates goal progress by name/id match                                   |
-| `_build_system_prompt()` | Builds system prompt from current memory for AI                          |
-| `cmd_chat()`             | Interactive chat loop — loads memory context, streams responses          |
-| `_call_llm()`            | Dispatches to provider-specific streaming function                       |
-| `_stream_anthropic()`    | SSE streaming via Anthropic Messages API                                 |
-| `_stream_openai()`       | SSE streaming for OpenAI-compatible APIs                                 |
-| `_stream_google()`       | SSE streaming via Google `streamGenerateContent`                         |
-| `_dispatch()`            | REPL command router                                                      |
-| `repl()`                 | Main loop                                                                |
-| `main()`                 | Entry point, Windows UTF-8 setup                                         |
-
----
-
-## Data Storage
-
-All data lives in `~/.orlix/`:
-
-**`config.json`**
-
-```json
-{
-  "llm": {
-    "provider": "anthropic",
-    "model": "claude-opus-4-8",
-    "key": "sk-ant-..."
-  },
-  "keys": {
-    "fred": "...",
-    "y2": "...",
-    "elfa": "...",
-    "asterdex": "..."
-  }
-}
-```
-
-**`memory.json`**
-
-```json
-{
-  "goals": [
-    {
-      "id": "...",
-      "name": "Launch v1.0",
-      "deadline": "2026-09-01",
-      "progress": 0.4,
-      "createdAt": "...",
-      "updatedAt": "..."
-    }
-  ],
-  "facts": [
-    {
-      "id": "...",
-      "content": "solo developer, Python and React",
-      "source": "user",
-      "confidence": 1.0,
-      "createdAt": "..."
-    }
-  ],
-  "policies": [
-    {
-      "id": "...",
-      "rule": "alert if goal approaching deadline",
-      "version": 1,
-      "status": "active",
-      "priority": 5,
-      "createdAt": "...",
-      "updatedAt": "..."
-    }
-  ]
-}
-```
-
----
-
-## Supported LLM Providers
-
-| Key         | Name             | Default model      |
-| ----------- | ---------------- | ------------------ |
-| `anthropic` | Anthropic Claude | `claude-opus-4-8`  |
-| `openai`    | OpenAI GPT       | `gpt-4o`           |
-| `google`    | Google Gemini    | `gemini-2.0-flash` |
-| `xai`       | xAI Grok         | `grok-3`           |
-| `deepseek`  | DeepSeek         | `deepseek-chat`    |
-| `zhipu`     | Zhipu GLM        | `glm-4`            |
-| `minimax`   | Minimax          | `abab6.5s-chat`    |
-| `moonshot`  | Moonshot Kimi    | `moonshot-v1-128k` |
-
----
-
-## Data Sources
-
-Built-in (always active): CoinGecko, YFinance, DexScreener, Hyperliquid
-
-Optional (need API key in `config.keys`): FRED (`fred`), Y2 Intel (`y2`), Elfa AI (`elfa`), Aster DEX (`asterdex`)
-
----
-
-## CLI Commands
-
-```
-chat                   Start AI conversation (streaming, memory-aware)
-memory                 View goals, facts & policies
-add goal <name>        Add goal [--deadline YYYY-MM-DD]
-add fact <text>        Store a fact
-add policy <rule>      Activate a policy rule
-progress <n> <n%>      Update goal progress by name or id
-governance             Alias for memory
-setup                  BYOK wizard — configure LLM & API keys
-clear                  Clear screen and redraw dashboard
-help                   Show all commands
-exit                   Quit
-```
-
----
-
-## TypeScript (secondary)
-
-`bin/orlix.ts` — original TS CLI, still works via `npm run start:ts`. Not the primary focus. Contains a pixel art banner (hand-drawn 7×9 glyphs) and basic REPL. Do not remove but do not prioritize.
-
-`src/` — TypeScript library code. Has its own build/test pipeline (`npm run build`, `npm test`).
-
----
-
-## What to Work On Next
-
-Planned but not yet implemented (stubs exist):
-
-1. **`done` command** — mark goal as complete: `done Launch v1.0`
-2. **`delete` command** — remove goal/fact/policy: `delete goal <name>`
-3. **`ask` command** — one-shot question without entering chat: `ask what is DeFi`
-4. **`price` command** — live market data via CoinGecko: `price BTC`
-5. **`export` command** — export memory to markdown: `export`
-6. **`search` command** — search inside memory: `search launch`
-7. **`report` command** — daily summary: goals + progress + market snapshot
-
----
-
-## Style Rules
-
-- All UI output via `rich` — use `console.print()` with markup, `Text()` for safe strings
-- Never use `requests` or any non-stdlib HTTP library
-- Keep everything in `orlix.py` — no new files unless absolutely necessary
-- No type annotations beyond what's already there (`list[dict]`, `str | None`, etc.)
-- Progress values stored as float `0.0–1.0`, displayed as `int * 100` percent
-- IDs generated by `_new_id()` — do not use `uuid` module
-- Timestamps via `_now()` — ISO 8601 UTC
-- Windows compatibility: always guard `sys.stdout.reconfigure` with try/except
-
----
-
-## Branch
-
-Active development: `claude/orlix-open-source-repo-7n300p`
+## Session History
+- `session_01EQsBP8bax8HwLDVovqZxYx` — Added Robinhood Chain (mainnet July 1 2026) to analytics/search/chat. Files: analyze.js, chat.js, token-search.js, x-agent.js, x402.js, x402-market.js, app.html, index.html. Created video animation (later removed). B20 files NOT touched.
+- `session_01Dhpc62Y19RJMuV1gFB1hmh` — Continuation of Robinhood Chain integration. Updated CLAUDE.md with persistent memory.
+- `session_01RwaoCkty8pyct6jvvJenAn` — Base City scene revamp to match design mock: peninsula terrain (ocean wraps +Z and -X), river/bridges mirrored to +X flank, second ocean plane + shore/foam/reflection for the left bay, ships split across both waters, waterfront piers with lamps, bigger full moon repositioned upper-right, UFO with night-only tractor beam, aerial intro end pose. File: neural-map.html only.
+- `session_01RKMQuccsPyPAroZDB3eV6g` — Built cinematic Awwwards-style homepage (new index.html + assets/cinematic/). Old dashboard moved to dashboard.html (/dashboard route added to vercel.json). Self-hosted GSAP/ScrollTrigger/Lenis/Motion + Syne/JetBrains Mono fonts. Branch: claude/orlix-cinematic-website-f8zbid.
