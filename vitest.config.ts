@@ -3,13 +3,13 @@ import path from 'path';
 
 export default defineConfig({
   test: {
-    globals:     true,
+    globals: true,
     environment: 'node',
     coverage: {
-      provider:  'v8',
-      reporter:  ['text', 'html', 'lcov'],
-      include:   ['src/**/*.ts'],
-      exclude:   ['src/**/*.d.ts'],
+      provider: 'v8',
+      reporter: ['text', 'html', 'lcov'],
+      include: ['src/**/*.ts'],
+      exclude: ['src/**/*.d.ts'],
     },
     include: ['tests/**/*.test.ts'],
   },
